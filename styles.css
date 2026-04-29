@@ -1,4 +1,18 @@
-@import url("https://fonts.googleapis.com/css?family=Lato:400,400i,700");
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@400;0,700;0,900&family=Poppins:ital,wght@400;0,700;0,900&&display=swap');
+:root {
+    --brand-purple: #1d1934;
+    --logo-purple: #3f3a60;
+    --medium-purple: #8a84d6;
+    --light-purple: #cad1ea;
+    --brand-yellow: #f3e75b;
+    --brand-gray: #6B7B94;
+    --medium-gray: #BBC2CE;
+    --light-gray: #D3D8DF;
+    --almost-white: #edeff2;
+    --purple-purple: #9e28b5;
+    --headlines: "Poppins", Verdana, sans-serif;
+    --body-copy: Lato, Arial, sans-serif;
+}
 
 * {
     padding: 0;
@@ -7,13 +21,44 @@
 }
 
 body {
-    background-color: #ccc;
-    font-family: Lato, sans-serif;
+    background-color: var(--almost-white);
+    color: var(--brand-purple);
+    font-family: var( --body-copy);
+    font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var( --headlines);
+    font-weight: 700;
+    text-transform: lowercase;
+}
+
+p {
+    margin: 1em 0 2em;
+}
+
+.contact-links a {
+    font-size: 1.4em;
+    text-decoration: none;
+    color: var(--brand-purple);
+    font-weight: 400;
 }
 
 section {
     padding: 1em;
     width: 100vw;
+}
+
+header {
+    display: flex;
+    flex-flow: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2em 0 1em;
+}
+
+header img {
+    width: 100px;
 }
 
 .container {
@@ -22,13 +67,31 @@ section {
     margin: 0 auto;
 }
 
+.links {
+    display: flex;
+    flex-flow: row;
+    gap: 1em; 
+}
+
+.links a {
+    font-size: 1.25em;
+    text-decoration: none;
+    color: var(--brand-purple);
+    padding: 1em;
+}
+
+.links a.active {
+    color: var(--logo-purple);
+    border-bottom: 2px solid var(--purple-purple);
+}
+
 .frame-wrapper {
     padding: 1em;
     max-width: 1180px;
     min-width: 200px;
     resize: horizontal;
     height: auto;
-    background: #000;
+    background: var(--brand-gray);
     color: white;
     overflow: hidden;
     margin: 0 auto;
@@ -53,9 +116,11 @@ section {
 
 iframe {
     height: 600px;
+    background: white;
+    border: none;
 }
 
-.question {
+.example {
     font-size: 1.25em;
     font-weight: 600;
     padding: 1em 3em 1em 2em;
@@ -63,13 +128,17 @@ iframe {
     display: flex;
     align-items: center;
     cursor: pointer;
-    background-color: #fff;
+    background-color: var(--light-gray);
     box-shadow: 0 0 10px rgba(0, 0, 0, .1);
     border-radius: 1em;
     transition: 0.1s;
 }
 
-.question::after {
+.example:hover {
+    background-color: var(--medium-gray);
+}
+
+.example::after {
     content: "\002B";
     font-size: 2.2rem;
     position: absolute;
@@ -77,31 +146,30 @@ iframe {
     transition: 0.2s;
 }
 
-.question.active {
+.example.active {
     border-radius: 1em 1em 0 0;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0);
-    background: #f2f2f2
+    background-color: var(--medium-gray);
 }
 
-.question.active::after {
+.example.active::after {
     transform: rotate(45deg);
 }
 
-.answercont {
-    background: #f2f2f2;
+.revealcont {
+    background-color: var(--medium-gray);
     max-height: 0;
     overflow: hidden;
     transition: 0.3s;
-    margin-bottom: 1em;
     position: relative;
     z-index: 1;
 }
 
-.answer {
-    padding: 0 2em 1em;
+.reveal {
+    padding: 0 2em 2em;
     line-height: 1.5rem;
 }
 
-.question.active+.answercont {}
+.example.active+.revealcont {}
 
 
