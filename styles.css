@@ -89,6 +89,10 @@ header img {
     margin: 0 auto;
 }
 
+.container h2 {
+    font-size: 1.5em;
+}
+
 .container p {
     max-width: 600px;
 }
@@ -105,6 +109,11 @@ header img {
     color: var(--brand-purple);
     padding: 1em;
     text-align: center;
+    transition: 0.2s;
+}
+
+.links a:hover {
+    background-color: var(--light-gray);
 }
 
 .links a.active {
@@ -135,7 +144,7 @@ header img {
     text-align: center;
 }
 
-@container (width < 650px) {
+@container (width < 600px) {
   .caption {
     flex-flow: column;
     justify-content: flex-end;
@@ -160,7 +169,7 @@ iframe {
     background-color: var(--light-gray);
     box-shadow: 0 0 10px rgba(0, 0, 0, .1);
     border-radius: 1em;
-    transition: 0.1s;
+    transition: 0.2s;
 }
 
 .example:hover {
@@ -224,6 +233,10 @@ footer p {
         margin: .5em 0;
     }
 
+    .container h2 {
+        font-size: 1.2em;
+    }
+
     .contact-links {
         flex-flow: column;
         gap: .5em;
@@ -245,6 +258,11 @@ footer p {
         font-size: 1em;
         padding: .9em;
         width: 100%;
+    }
+
+    .frame-wrapper {
+        padding: .5em;
+        border-radius: .25em;
     }
 
     .example {
